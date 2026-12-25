@@ -1,6 +1,6 @@
 'use strict';
 // Quiz des capitales. Changer la version ici ET dans sw.js.
-const VERSION='1.0.1';
+const VERSION='1.1.0';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#e8412c','#1f7fd6','#17a673','#b04be0','#ff8a1f','#14b8c4','#f0559a','#8a6a45'];
 const by=Object.fromEntries(PAYS.map(p=>[p.id,p]));
@@ -13,24 +13,32 @@ const save=(k,v)=>{try{localStorage.setItem('capitales.'+k,JSON.stringify(v))}ca
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const flag=id=>{const m=new Image;m.alt='';m.src='data:image/svg+xml,'+encodeURIComponent(FLAGS[id]);return m};
 
-let sure=0,cfg={players:[{n:'',l:1},{n:'',l:1}],level:1,n:10,dir:'cap',t:0},game=null,seen=[],tick=0,left=0;
+let sure=0,records={},cfg={players:[{n:'',l:1},{n:'',l:1}],level:1,n:10,dir:'cap',t:0},game=null,seen=[],tick=0,left=0;
 const name=i=>game.p[i].n;
 
 /* ---------- Réglages ---------- */
 const radios=(box,key,list)=>{$(box).innerHTML=list.map(([v,h])=>`<label><input type="radio" name="${key}" id="${key}-${v}" value="${v}"><span>${h}</span></label>`).join('');
-  $(box).onchange=e=>{cfg[key]=isNaN(e.target.value)?e.target.value:+e.target.value;keep();if(key==='level')players()}};
+  $(box).onchange=e=>{cfg[key]=isNaN(e.target.value)?e.target.value:+e.target.value;if(key==='mode'){if(solo()&&cfg.level===4)cfg.level=cfg.players[0].l;if(!solo()&&cfg.players.length<2)cfg.players.push({n:'',l:1})}
+    keep();if(key==='mode'||key==='n')niveaux();if(key==='mode'||key==='level')players()}};
 const cnt=l=>PAYS.filter(p=>p.l===l).length;
 function reglages(){
-  radios('levels','level',[1,2,3,4].map(l=>[l,`<b>${T.niv[l]}</b><small>${T.desc[l](cnt(l))}</small>`]));
+  radios('s-mode','mode',[['solo',T.mseul],['multi',T.mmulti]]);
   radios('s-n','n',[[5,'5'],[10,'10'],[15,'15']]);
   radios('s-dir','dir',[['cap',T.dcap],['pays',T.dpays],['mix',T.dmix]]);
   radios('s-t','t',[[0,T.libre],[20,'20 s'],[10,'10 s']]);
-  for(const k of['level','n','dir','t']){const e=$(k+'-'+cfg[k]);if(e)e.checked=true}
-  players();
+  for(const k of['mode','n','dir','t'])$(k+'-'+cfg[k]).checked=true;
+  niveaux();players();
 }
+// niveaux, avec en solo le record pour le nombre de questions choisi
+function niveaux(){
+  const rec=l=>{const r=solo()&&records[l+'-'+cfg.n];return r?`<small class="rc">${esc(T.carteRec(r.s,cfg.n,r.q))}</small>`:''};
+  radios('levels','level',(solo()?[1,2,3]:[1,2,3,4]).map(l=>[l,`<b>${T.niv[l]}</b><small>${T.desc[l](cnt(l))}</small>${rec(l)}`]));
+  $('level-'+cfg.level).checked=true;$('c1').textContent=solo()?T.nbqs:T.nbq;
+}
+const solo=()=>cfg.mode==='solo',participants=()=>solo()?cfg.players.slice(0,1):cfg.players;
 function players(){
-  $('players').innerHTML=cfg.players.map((p,i)=>`<div class="pl"><span class="dot" style="background:${COL[i]}"></span><input id="nom-${i}" data-i="${i}" maxlength="16" autocomplete="off" placeholder="${T.joueur} ${i+1}" aria-label="${T.nomde(i+1)}" value="${esc(p.n)}">${cfg.level===4?`<select id="niv-${i}" data-i="${i}" aria-label="${T.nivde(i+1)}">${[1,2,3].map(l=>`<option value="${l}"${p.l===l?' selected':''}>${T.niv[l]}</option>`).join('')}</select>`:''}${cfg.players.length>1?`<button type="button" data-x="${i}" aria-label="${T.retirer(i+1)}">×</button>`:''}</div>`).join('');
-  $('add').hidden=cfg.players.length>7;
+  $('players').innerHTML=participants().map((p,i)=>`<div class="pl"><span class="dot" style="background:${COL[i]}"></span><input id="nom-${i}" data-i="${i}" maxlength="16" autocomplete="off" placeholder="${solo()?T.prenom:T.joueur+' '+(i+1)}" aria-label="${solo()?T.prenom:T.nomde(i+1)}" value="${esc(p.n)}">${cfg.level===4?`<select id="niv-${i}" data-i="${i}" aria-label="${T.nivde(i+1)}">${[1,2,3].map(l=>`<option value="${l}"${p.l===l?' selected':''}>${T.niv[l]}</option>`).join('')}</select>`:''}${!solo()&&cfg.players.length>2?`<button type="button" data-x="${i}" aria-label="${T.retirer(i+1)}">×</button>`:''}</div>`).join('');
+  $('add').hidden=solo()||cfg.players.length>7;
 }
 $('players').oninput=e=>{const p=cfg.players[e.target.dataset.i];if(e.target.tagName==='SELECT')p.l=+e.target.value;else p.n=e.target.value;keep()};
 $('players').onclick=e=>{const x=e.target.dataset.x;if(x!=null){cfg.players.splice(x,1);keep();players()}};
@@ -40,7 +48,7 @@ $('form').onsubmit=e=>{e.preventDefault();start()};
 
 /* ---------- Tirage ---------- */
 function start(){
-  const p=cfg.players.map((x,i)=>({n:x.n.trim()||T.joueur+' '+(i+1),l:cfg.level===4?x.l:cfg.level})),bag={},qs=[];
+  const p=participants().map((x,i)=>({n:x.n.trim()||(solo()?T.ensolo:T.joueur+' '+(i+1)),anon:!x.n.trim(),l:cfg.level===4?x.l:cfg.level})),bag={},qs=[];
   const draw=l=>{
     if(!bag[l]?.length){let pool=PAYS.filter(c=>c.l===l).map(c=>c.id);
       const fresh=pool.filter(c=>!seen.includes(c));
@@ -101,7 +109,14 @@ function answer(i){
   game.a[game.i]={o:i,ok};if(!seen.includes(q.id))seen.push(q.id);keep();show();
 }
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.i)};
-$('next').onclick=()=>{game.i++;keep();show()};
+$('next').onclick=()=>{game.i++;if(game.i>=game.qs.length)record();keep();show()};
+// en solo : un record par niveau et par nombre de questions, gardé sur ce téléphone
+function record(){
+  if(game.p.length>1)return;
+  const k=game.p[0].l+'-'+game.n,s=score(0),r=records[k];
+  if(s&&(!r||s>r.s)){records[k]={s,q:game.p[0].anon?'':game.p[0].n};save('records',records);game.rec={etat:'nouveau'}}
+  else if(r)game.rec=r.s===s?{etat:'egale'}:{etat:'battre',...r};
+}
 $('quit').onclick=()=>{ // deux appuis pour arrêter
   if(sure){clearTimeout(sure);sure=0;$('quit').textContent=T.arreter;game=null;keep();show();scrollTo(0,0)}
   else{$('quit').textContent=T.sur;sure=setTimeout(()=>{sure=0;$('quit').textContent=T.arreter},3000)}};
@@ -118,8 +133,9 @@ function finish(){
   const r=classement(),top=r.filter(x=>x.s===r[0].s),solo=r.length<2,pct=r[0].s/game.n;
   $('ttl').textContent=solo?T.sur_(r[0].s,game.n):!r[0].s?T.personne:top.length>1?T.egalite:T.gagne(r[0].n);
   $('sub').textContent=solo?T.solo[pct===1?0:pct>=.7?1:pct>=.4?2:3]:!r[0].s?T.zero:top.length>1?T.ensemble(new Intl.ListFormat(lang).format(top.map(x=>x.n))):T.avec(r[0].s,game.n);
-  const mixed=new Set(r.map(x=>x.l)).size>1;
-  $('rank').innerHTML=r.map(x=>`<div class="rk"><div><span>${r.filter(y=>y.s>x.s).length+1}. ${esc(x.n)}${mixed?` (${T.niv[x.l].toLowerCase()})`:''}</span><span class="big">${x.s}</span></div><div class="tr"><i style="width:${x.s/game.n*100}%;background:${COL[x.i]};${x.s?'':'min-width:0'}"></i></div></div>`).join('');
+  const mixed=new Set(r.map(x=>x.l)).size>1,rc=solo&&game.rec;
+  $('rec').hidden=!rc;if(rc){$('rec').className=rc.etat==='battre'?'rec calme':'rec';$('rec').textContent=rc.etat==='battre'?T.battre(rc.s,game.n,rc.q):T[rc.etat]}
+  $('rank').innerHTML=r.map(x=>`<div class="rk"><div><span>${solo?'':r.filter(y=>y.s>x.s).length+1+'. '}${esc(solo&&x.anon?T.score:x.n)}${mixed?` (${T.niv[x.l].toLowerCase()})`:''}</span><span class="big">${x.s}</span></div><div class="tr"><i style="width:${x.s/game.n*100}%;background:${COL[x.i]};${x.s?'':'min-width:0'}"></i></div></div>`).join('');
   const b=bilan();$('revt').textContent=T.liste(b.n);
   const bloc=(titre,ids)=>{if(!ids.length)return[];const h=document.createElement('h3'),u=document.createElement('ul');h.textContent=titre;
     u.append(...ids.map(id=>{const li=document.createElement('li'),d=document.createElement('div'),s=document.createElement('b'),v=document.createElement('button');
@@ -134,7 +150,7 @@ const emoji=id=>String.fromCodePoint(...[...id].map(c=>c.charCodeAt(0)+127397));
 const adresse=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 function texte(drapeaux){
   const b=bilan(),lig=id=>(drapeaux?emoji(id)+' ':'- ')+L(id).nom+T.dp+L(id).cap,out=[T.titre+', '+new Date(game.d||Date.now()).toLocaleDateString(lang==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'long',year:'numeric'})];
-  if($('avec').checked)out.push(classement().map(x=>`${x.n} ${x.s}/${game.n}`).join(', '));
+  if($('avec').checked)out.push(classement().map(x=>`${x.anon&&game.p.length<2?T.score:x.n} ${x.s}/${game.n}`).join(', '));
   if(b.rates.length)out.push('',T.revoir+T.dp.trimEnd(),...b.rates.map(lig));
   if(b.ok.length)out.push('',T.trouves+T.dp.trimEnd(),...b.ok.map(lig));
   return out.join('\n')+'\n\n'+T.jouer+T.dp+adresse();
@@ -249,5 +265,6 @@ $('ios').hidden=installee||!(/iPhone|iPad|iPod/.test(navigator.userAgent)||navig
 const vu=new URLSearchParams(location.search).get('lang');
 langue([load('langue'),vu,navigator.language?.slice(0,2)].find(l=>TEXTES[l])||'en');
 const bonne=g=>g&&Array.isArray(g.qs)&&g.qs.every(q=>by[q.id]&&q.o.every(o=>by[o.split('#')[0]]))?g:null;
-cfg={...cfg,...load('reglages',{})};seen=load('vus',[]);game=bonne(load('partie',null));
+records=load('records',{});cfg={...cfg,...load('reglages',{})};cfg.mode??=cfg.players.length<2?'solo':'multi';
+if(solo()&&cfg.level===4)cfg.level=cfg.players[0].l;seen=load('vus',[]);game=bonne(load('partie',null));
 show();

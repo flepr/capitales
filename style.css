@@ -112,6 +112,11 @@ legend{padding:0;margin-bottom:10px;font:400 23px/1.15 "Lilita One",Figtree,sans
 .chk input{width:22px;height:22px;accent-color:var(--red);margin:0}
 #lst h3{margin:20px 0 10px;font-size:17px;font-weight:800}
 #lst h3:first-child{margin-top:0}
+#s-mode{margin-bottom:12px}
+.lv .rc{width:100%;font-weight:600;color:var(--red)}
+.lv input:checked+span .rc{color:var(--ink)}
+.rec{display:inline-block;margin:-10px 0 22px;padding:7px 14px;border-radius:12px;background:var(--red);color:#fff;font-weight:800}
+.rec.calme{background:none;padding:0;color:var(--ink);font-weight:600}
 /* Écrans avec encoche et barre d'accueil, une fois installée */
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #map{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}

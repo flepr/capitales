@@ -1,6 +1,6 @@
 // Quiz des capitales : fonctionne hors connexion.
 // À chaque publication, changer la version ici ET dans app.js.
-const PREFIXE='capitales-',CACHE=PREFIXE+'v1.0.1';
+const PREFIXE='capitales-',CACHE=PREFIXE+'v1.1.0';
 const FICHIERS=['./','style.css','app.js','textes.js','pays.js','pays-en.js','flags.js','carte.js',
   'lib/d3-array.min.js','lib/d3-geo.min.js','lib/topojson-client.min.js',
   'fonts/lilita-one-latin.woff2','fonts/lilita-one-latin-ext.woff2','fonts/figtree-latin.woff2','fonts/figtree-latin-ext.woff2',

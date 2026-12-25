@@ -58,10 +58,10 @@
   </svg>
 </header>
 <section id="set"><form class="w" id="form">
+  <fieldset><legend data-t="joueurs"></legend><div class="seg" id="s-mode"></div><div id="players"></div><button type="button" class="alt" id="add" data-t="ajouter"></button></fieldset>
   <fieldset><legend data-t="niveau"></legend><div class="lv" id="levels"></div></fieldset>
-  <fieldset><legend data-t="joueurs"></legend><div id="players"></div><button type="button" class="alt" id="add" data-t="ajouter"></button></fieldset>
   <fieldset><legend data-t="partie"></legend>
-    <p class="cap" id="c1" data-t="nbq"></p><div class="seg" role="radiogroup" aria-labelledby="c1" id="s-n"></div>
+    <p class="cap" id="c1"></p><div class="seg" role="radiogroup" aria-labelledby="c1" id="s-n"></div>
     <p class="cap" id="c2" data-t="cherche"></p><div class="seg" role="radiogroup" aria-labelledby="c2" id="s-dir"></div>
     <p class="cap" id="c3" data-t="temps"></p><div class="seg" role="radiogroup" aria-labelledby="c3" id="s-t"></div>
   </fieldset>
@@ -84,7 +84,7 @@
 </div></main>
 
 <main id="end" hidden>
-  <div class="w"><h1 id="ttl" tabindex="-1"></h1><p class="sub" id="sub"></p><div id="rank"></div>
+  <div class="w"><h1 id="ttl" tabindex="-1"></h1><p class="sub" id="sub"></p><p class="rec" id="rec" hidden></p><div id="rank"></div>
   <div class="btns"><button type="button" class="go" id="again" data-t="rejouer"></button><button type="button" class="alt" id="cfg" data-t="reglages"></button></div></div>
   <section id="rev"><div class="w"><h2 id="revt"></h2>
     <div class="share">

@@ -4,7 +4,8 @@ Le quiz des capitales du monde à jouer en famille, chacun son tour, sur un seul
 
 **Jouer : https://flepr.github.io/capitales/**
 
-- Trois niveaux (facile, moyen, difficile), ou un niveau par joueur, jusqu'à 8 joueurs.
+- Seul, avec un record par niveau et par nombre de questions, ou à plusieurs, jusqu'à 8 joueurs.
+- Trois niveaux (facile, moyen, difficile), ou un niveau par joueur.
 - Trouver la capitale, le pays, ou les deux. Chrono facultatif.
 - Après chaque réponse, un globe montre le pays, sa capitale et ses voisins.
 - À la fin, la liste de tous les pays joués se partage par SMS, WhatsApp, e-mail, etc.

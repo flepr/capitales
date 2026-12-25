@@ -2,7 +2,9 @@
 const TEXTES={
 fr:{
   titre:'Quiz des capitales',court:'Capitales',accroche:'Un téléphone, toute la famille, le tour du monde.',dp:'\u00a0: ',
-  niveau:'Le niveau',joueurs:'Les joueurs',ajouter:'Ajouter un joueur',partie:'La partie',nbq:'Questions par joueur',cherche:'On cherche',temps:'Temps par question',go:'C’est parti',
+  niveau:'Le niveau',joueurs:'Qui joue\u00a0?',ajouter:'Ajouter un joueur',partie:'La partie',nbq:'Questions par joueur',cherche:'On cherche',temps:'Temps par question',go:'C’est parti',
+  mseul:'Seul',mmulti:'À plusieurs',nbqs:'Nombre de questions',prenom:'Ton prénom (facultatif)',ensolo:'En solo',
+  carteRec:(s,n,q)=>`Record\u00a0: ${s} sur ${n}${q?', par '+q:''}`,nouveau:'Nouveau record\u00a0!',egale:'Record égalé\u00a0!',battre:(s,n,q)=>`Record à battre\u00a0: ${s} sur ${n}${q?', par '+q:''}.`,
   installer:'Installer l’application',ios:'Pour l’installer sur l’iPhone : dans Safari, touche Partager, puis « Sur l’écran d’accueil ».',
   credits:'193 pays. Israël, la Palestine, Taïwan et le Kosovo n’y figurent pas\u00a0: leur capitale ou leur statut fait débat. Carte\u00a0: Natural Earth. Position des villes\u00a0: GeoNames.',
   niv:['','Facile','Moyen','Difficile','Chacun son niveau'],
@@ -25,7 +27,9 @@ fr:{
 },
 en:{
   titre:'Capitals Quiz',court:'Capitals',accroche:'One phone, the whole family, a trip around the world.',dp:': ',
-  niveau:'Level',joueurs:'Players',ajouter:'Add a player',partie:'Game',nbq:'Questions per player',cherche:'Guess',temps:'Time per question',go:'Let’s go',
+  niveau:'Level',joueurs:'Who’s playing?',ajouter:'Add a player',partie:'Game',nbq:'Questions per player',cherche:'Guess',temps:'Time per question',go:'Let’s go',
+  mseul:'Solo',mmulti:'Together',nbqs:'Number of questions',prenom:'Your name (optional)',ensolo:'Solo game',
+  carteRec:(s,n,q)=>`Best: ${s} out of ${n}${q?', by '+q:''}`,nouveau:'New best score!',egale:'Best score equalled!',battre:(s,n,q)=>`Score to beat: ${s} out of ${n}${q?', by '+q:''}.`,
   installer:'Install the app',ios:'To install it on iPhone: in Safari, tap Share, then “Add to Home Screen”.',
   credits:'193 countries. Israel, Palestine, Taiwan and Kosovo are left out because their capital or status is disputed. Map: Natural Earth. City locations: GeoNames.',
   niv:['','Easy','Medium','Hard','A level each'],
