@@ -1,6 +1,6 @@
 'use strict';
 // Quiz des capitales. Changer la version ici ET dans sw.js.
-const VERSION='1.0.0';
+const VERSION='1.0.1';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#e8412c','#1f7fd6','#17a673','#b04be0','#ff8a1f','#14b8c4','#f0559a','#8a6a45'];
 const by=Object.fromEntries(PAYS.map(p=>[p.id,p]));

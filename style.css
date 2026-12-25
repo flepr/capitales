@@ -3,8 +3,7 @@
 @font-face{font-family:"Lilita One";font-display:swap;src:url(fonts/lilita-one-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-:root{color-scheme:light dark;--sky:light-dark(#ffd043,#2b1440);--ink:light-dark(#2a1236,#fff0d2);--panel:light-dark(#fff,#3c2056);--line:light-dark(#d9cfdf,#6a4a88);--soft:light-dark(#5f4a6b,#d5c0de);--red:light-dark(#d93420,#ff6f52);--good:light-dark(#0b7355,#55d6a3);--far:light-dark(#f5a52c,#4d2870);--near:light-dark(#2a1236,#150820);--sea:light-dark(#7cc6d8,#27406f);--land:light-dark(#fff3d6,#7d5b9c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--sky:#ffd043;--ink:#2a1236;--panel:#fff;--line:#d9cfdf;--soft:#5f4a6b;--red:#d93420;--good:#0b7355;--far:#f5a52c;--near:#2a1236;--sea:#7cc6d8;--land:#fff3d6}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{min-height:100%}
@@ -66,8 +65,8 @@ legend{padding:0;margin-bottom:10px;font:400 23px/1.15 "Lilita One",Figtree,sans
 .opts em{margin-inline-start:auto;font-style:normal;font-weight:800;font-size:15px}
 .opts button:disabled{cursor:default}
 .opts .no{opacity:.55}
-.opts .ok{background:var(--good);border-color:var(--good);color:light-dark(#fff,#150820)}
-.opts .ko{background:var(--red);border-color:var(--red);color:light-dark(#fff,#150820)}
+.opts .ok{background:var(--good);border-color:var(--good);color:#fff}
+.opts .ko{background:var(--red);border-color:var(--red);color:#fff}
 .opts :is(.ok,.ko) b{color:inherit}
 #say{margin:14px 0 12px;text-align:center}#say p{margin:3px 0 0}#say .big{font-size:26px}#say .faux{font-weight:600;margin-top:6px}
 @media(min-width:560px){.opts{grid-template-columns:1fr 1fr}}
